@@ -40,7 +40,7 @@ export async function POST(req: NextRequest) {
 
   // Update session cookie to clear the flag
   const updatedSession = { ...session, mustChangePassword: false };
-  const signed = createSessionCookie(updatedSession);
+  const signed = await createSessionCookie(updatedSession);
 
   const res = NextResponse.json({ ok: true });
   res.cookies.set("admin_session", signed, {

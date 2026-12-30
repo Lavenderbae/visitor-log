@@ -4,3 +4,11 @@ node_modules/
 .env.local
 .vercel
 .env*.local
+
+# playwright
+/playwright-report/
+/test-results/
+.claude/verify-screenshots/
+
+# typescript
+*.tsbuildinfo
