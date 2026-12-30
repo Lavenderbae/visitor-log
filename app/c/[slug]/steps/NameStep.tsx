@@ -19,7 +19,7 @@ export default function NameStep({ company, data, onUpdate, onNext, onBack }: St
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-2xl font-bold text-slate-800 mb-1">What's your name?</h2>
+        <h2 className="text-2xl font-bold text-slate-800 mb-1">What&apos;s your name?</h2>
         <p className="text-slate-400">Enter your first and last name</p>
       </div>
 

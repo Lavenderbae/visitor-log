@@ -1,5 +1,5 @@
 import { cookies } from "next/headers";
-import crypto from "crypto";
+import { signPayload, verifyPayload } from "@/lib/session";
 
 const SESSION_SECRET = process.env.SESSION_SECRET || "visitor-log-default-secret-change-me";
 
@@ -11,13 +11,9 @@ interface AdminSession {
   mustChangePassword?: boolean;
 }
 
-function sign(payload: string): string {
-  return crypto.createHmac("sha256", SESSION_SECRET).update(payload).digest("hex");
-}
-
-export function createSessionCookie(session: AdminSession): string {
+export async function createSessionCookie(session: AdminSession): Promise<string> {
   const payload = Buffer.from(JSON.stringify(session)).toString("base64");
-  const signature = sign(payload);
+  const signature = await signPayload(payload, SESSION_SECRET);
   return `${payload}.${signature}`;
 }
 
@@ -34,9 +30,7 @@ export async function getAdminSession(): Promise<AdminSession | null> {
     const payload = raw.substring(0, dotIndex);
     const signature = raw.substring(dotIndex + 1);
 
-    // Verify HMAC signature
-    const expected = sign(payload);
-    if (!crypto.timingSafeEqual(Buffer.from(signature), Buffer.from(expected))) {
+    if (!(await verifyPayload(payload, signature, SESSION_SECRET))) {
       return null;
     }
 

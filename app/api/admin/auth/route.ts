@@ -41,7 +41,7 @@ export async function POST(req: NextRequest) {
     mustChangePassword: admin.must_change_password || false,
   };
 
-  const signed = createSessionCookie(session);
+  const signed = await createSessionCookie(session);
 
   const res = NextResponse.json({ ok: true, companyName: admin.company_name });
   res.cookies.set("admin_session", signed, {

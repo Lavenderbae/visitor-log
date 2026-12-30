@@ -38,7 +38,7 @@ export default function ConfirmationStep({
         </svg>
       </div>
 
-      <h1 className="text-4xl font-bold text-slate-800 mb-3">You're Checked In!</h1>
+      <h1 className="text-4xl font-bold text-slate-800 mb-3">You&apos;re Checked In!</h1>
       <p className="text-xl text-slate-500 mb-2">
         Welcome, {data.first_name} {data.last_name}
       </p>

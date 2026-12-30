@@ -1,9 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
-import crypto from "crypto";
+import { verifyPayload } from "@/lib/session";
 
 const SESSION_SECRET = process.env.SESSION_SECRET || "visitor-log-default-secret-change-me";
 
-function verifySession(raw: string): Record<string, unknown> | null {
+async function verifySession(raw: string): Promise<Record<string, unknown> | null> {
   try {
     const dotIndex = raw.lastIndexOf(".");
     if (dotIndex === -1) return null;
@@ -11,8 +11,7 @@ function verifySession(raw: string): Record<string, unknown> | null {
     const payload = raw.substring(0, dotIndex);
     const signature = raw.substring(dotIndex + 1);
 
-    const expected = crypto.createHmac("sha256", SESSION_SECRET).update(payload).digest("hex");
-    if (!crypto.timingSafeEqual(Buffer.from(signature), Buffer.from(expected))) {
+    if (!(await verifyPayload(payload, signature, SESSION_SECRET))) {
       return null;
     }
 
@@ -22,7 +21,7 @@ function verifySession(raw: string): Record<string, unknown> | null {
   }
 }
 
-export function middleware(request: NextRequest) {
+export async function middleware(request: NextRequest) {
   const path = request.nextUrl.pathname;
 
   // Protect super admin dashboard and API — require logged-in pcshards.com user
@@ -31,7 +30,7 @@ export function middleware(request: NextRequest) {
     let isPcshards = false;
 
     if (raw) {
-      const session = verifySession(raw);
+      const session = await verifySession(raw);
       if (session && typeof session.email === "string" && session.email.endsWith("@pcshards.com")) {
         isPcshards = true;
       }

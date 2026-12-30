@@ -15,11 +15,13 @@ const pg = postgres(connectionString, {
 
 // Compatibility wrapper: @vercel/postgres returns { rows, rowCount }
 // postgres.js returns rows directly. Wrap to match the old API.
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-type QueryResult = { rows: any[]; rowCount: number };
+type QueryResult = { rows: postgres.Row[]; rowCount: number };
 
-export function sql(strings: TemplateStringsArray, ...values: any[]): Promise<QueryResult> {
-  return (pg as any)(strings, ...values).then((rows: any[]) => ({
+export function sql(
+  strings: TemplateStringsArray,
+  ...values: postgres.ParameterOrFragment<never>[]
+): Promise<QueryResult> {
+  return pg(strings, ...values).then((rows) => ({
     rows: [...rows],
     rowCount: rows.length,
   }));

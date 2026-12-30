@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 
 interface Company {
   id: number;
@@ -131,7 +132,7 @@ export default function SuperAdminDashboard() {
     <div className="min-h-screen bg-slate-50">
       <header className="bg-white border-b border-slate-200 px-6 py-4 flex items-center justify-between">
         <h1 className="text-xl font-bold text-slate-800">Super Admin</h1>
-        <a href="/" className="text-sm text-slate-500 hover:text-slate-700">Logout</a>
+        <Link href="/" className="text-sm text-slate-500 hover:text-slate-700">Logout</Link>
       </header>
 
       <div className="max-w-4xl mx-auto p-6">
